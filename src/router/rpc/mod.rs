@@ -107,7 +107,7 @@ impl ConnectionHandler {
     pub fn handle_call(
         &mut self,
         request_id: ID,
-        _options: CallOptions,
+        _options: Dict,
         procedure: URI,
         args: Option<List>,
         kwargs: Option<Dict>,
