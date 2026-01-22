@@ -1,32 +1,11 @@
-<div align="center">
-
-[![](https://raw.githubusercontent.com/wiki/ohyo-io/wampire/images/wampire.svg)](#top)
-
 # Asynchronous Web Application Messaging Protcol (v2)
 
-[![API Docs][docrs-badge]][docrs-url]
-[![Crates.io][crates-badge]][crates-url]
-[![Code coverage][codecov-badge]][codecov-url]
-[![Tests][tests-badge]][tests-url]
-[![MPL-2.0 licensed][license-badge]][license-url]
-[![Gitter chat][gitter-badge]][gitter-url]
-[![loc][loc-badge]][loc-url]
-</div>
+Forked from ohyo-io/wampire https://github.com/ohyo-io/wampire
+As it's not in active development and not accepting any pull requests, updates will be done here. 
 
-[docrs-badge]: https://img.shields.io/docsrs/wampire?style=flat-square
-[docrs-url]: https://docs.rs/wampire/
-[crates-badge]: https://img.shields.io/crates/v/wampire.svg?style=flat-square
-[crates-url]: https://crates.io/crates/wampire
-[license-badge]: https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square
-[license-url]: https://github.com/ohyo-io/wampire/blob/master/LICENSE
-[gitter-badge]: https://img.shields.io/gitter/room/angular_rust/community.svg?style=flat-square
-[gitter-url]: https://gitter.im/angular_rust/community
-[tests-badge]: https://img.shields.io/github/workflow/status/ohyo-io/wampire/Tests?label=tests&logo=github&style=flat-square
-[tests-url]: https://github.com/ohyo-io/wampire/actions/workflows/tests.yml
-[codecov-badge]: https://img.shields.io/codecov/c/github/ohyo-io/wampire?logo=codecov&style=flat-square&token=L7KV27OLY0
-[codecov-url]: https://codecov.io/gh/ohyo-io/wampire
-[loc-badge]: https://img.shields.io/tokei/lines/github/ohyo-io/wampire?style=flat-square
-[loc-url]: https://github.com/ohyo-io/wampire
+Feel free to contribute by opening a pull request.
+
+## Original README:
 
 **Wampire** is a asynchronous [Web Application Messaging Protcol v2](http://wamp-proto.org/) router library, client library, and a router service, that implements most of the features defined in the advanced profile. The wampire project is written in [Rust](https://www.rust-lang.org/) and designed for highly concurrent asynchronous I/O. The wampire router provides extended functionality.  The router and client interaction with other WAMP implementations. 
 Project initially forked from [wamp-rs v0.1.0](https://github.com/dyule/wamp-rs).
