@@ -56,9 +56,6 @@ pub struct RegisterOptions {
 }
 
 #[derive(PartialEq, Debug, Default, Serialize, Deserialize)]
-pub struct CallOptions {}
-
-#[derive(PartialEq, Debug, Default, Serialize, Deserialize)]
 pub struct YieldOptions {}
 
 #[derive(Serialize, Deserialize, PartialEq, Debug, Default)]
@@ -144,12 +141,6 @@ impl RegisterOptions {
             pattern_match: MatchingPolicy::Strict,
             invocation_policy: InvocationPolicy::Single,
         }
-    }
-}
-
-impl CallOptions {
-    pub fn new() -> CallOptions {
-        CallOptions {}
     }
 }
 
