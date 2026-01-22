@@ -16,11 +16,7 @@ pub mod ak {
     }
 }
 
-pub enum WaapiError {
-    Failed,
-}
-
-pub fn waapi_client(url: &str) -> Result<wampire::Client, WaapiError> {
+pub fn waapi_client(url: &str) -> Result<wampire::Client, ()> {
     println!("Connecting...");
     let connection = Connection::new(url, "waapi_client");
 
@@ -32,7 +28,7 @@ pub fn waapi_client(url: &str) -> Result<wampire::Client, WaapiError> {
         }
         Err(_e) => {
             println!("Coulnd't connect to {}", url);
-            Err(WaapiError::Failed)
+            Err(())
         }
     }
 }
@@ -57,7 +53,6 @@ async fn main() {
     let x = Value::String("id".to_string());
     let y = Value::String("type".to_string());
     let z = Value::String("name".to_string());
-    let u = Value::String("name".to_string());
 
     let mut kwargs = HashMap::new();
     let mut ids = HashMap::new();
@@ -70,7 +65,7 @@ async fn main() {
     let response = client
         .call_with_options(
             URI::new(ak::wwise::core::object::GET),
-            Some(vec![u]),
+            None,
             Some(kwargs),
             options,
         )
