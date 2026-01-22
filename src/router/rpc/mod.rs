@@ -4,7 +4,7 @@ use log::{debug, info};
 
 use crate::{
     messages::{
-        CallOptions, ErrorType, InvocationDetails, Message, Reason, RegisterOptions, ResultDetails,
+        ErrorType, InvocationDetails, Message, Reason, RegisterOptions, ResultDetails,
         YieldOptions, URI,
     },
     Dict, Error, ErrorKind, List, MatchingPolicy, WampResult, ID,

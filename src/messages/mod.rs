@@ -542,7 +542,7 @@ mod test {
 
     use super::{
         types::{
-            CallOptions, ClientRoles, ErrorDetails, ErrorType, EventDetails, HelloDetails,
+            ClientRoles, ErrorDetails, ErrorType, EventDetails, HelloDetails,
             InvocationDetails, PublishOptions, Reason, RegisterOptions, ResultDetails, RouterRoles,
             SubscribeOptions, Value, WelcomeDetails, YieldOptions, URI,
         },

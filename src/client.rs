@@ -100,7 +100,7 @@ use url::Url;
 
 use crate::{
     messages::{
-        CallOptions, ClientRoles, Dict, ErrorDetails, ErrorType, HelloDetails, InvocationDetails,
+        ClientRoles, Dict, ErrorDetails, ErrorType, HelloDetails, InvocationDetails,
         List, MatchingPolicy, Message, PublishOptions, Reason, RegisterOptions, ResultDetails,
         SubscribeOptions, WelcomeDetails, YieldOptions, URI,
     },
