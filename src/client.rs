@@ -100,8 +100,8 @@ use url::Url;
 
 use crate::{
     messages::{
-        ClientRoles, Dict, ErrorDetails, ErrorType, HelloDetails, InvocationDetails,
-        List, MatchingPolicy, Message, PublishOptions, Reason, RegisterOptions, ResultDetails,
+        ClientRoles, Dict, ErrorDetails, ErrorType, HelloDetails, InvocationDetails, List,
+        MatchingPolicy, Message, PublishOptions, Reason, RegisterOptions, ResultDetails,
         SubscribeOptions, WelcomeDetails, YieldOptions, URI,
     },
     CallError, CallResult, Error, ErrorKind, WampResult, ID,
@@ -276,11 +276,14 @@ impl Connection {
                 }
             }
         });
-        let info = rx.recv().unwrap()?;
-        Ok(Client {
-            connection_info: info,
-            max_session_id: 0,
-        })
+        let conncetion_info = rx.recv();
+        match conncetion_info {
+            Ok(info) => Ok(Client {
+                connection_info: info.unwrap(),
+                max_session_id: 0,
+            }),
+            Err(_e) => Err(Error::new(ErrorKind::ConnectionLost)),
+        }
     }
 }
 

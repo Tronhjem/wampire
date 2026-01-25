@@ -148,7 +148,7 @@ impl ConnectionHandler {
             if let ErrorKind::WSError(e) = kind {
                 e
             } else {
-                WSError::new(WSErrorKind::Internal, kind.description())
+                WSError::new(WSErrorKind::Internal, kind.to_string())
             }
         })
     }
@@ -159,7 +159,7 @@ impl ConnectionHandler {
             if let ErrorKind::WSError(e) = kind {
                 e
             } else {
-                WSError::new(WSErrorKind::Internal, kind.description())
+                WSError::new(WSErrorKind::Internal, kind.to_string())
             }
         })
     }

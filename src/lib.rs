@@ -1,5 +1,5 @@
 #![doc(html_logo_url = "https://raw.githubusercontent.com/wiki/ohyo-io/wampire/images/wampire.svg")]
-
+#![allow(deprecated)]
 #![warn(missing_docs)]
 
 //! # Asynchronous implementation of Web Application Messaging Protocol (v2)

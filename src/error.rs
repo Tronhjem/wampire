@@ -1,9 +1,9 @@
 use std::{fmt, sync::mpsc::SendError};
 
+use parity_ws::Error as WSError;
 use rmp_serde::decode::Error as MsgPackError;
 use serde_json::Error as JSONError;
 use url::ParseError;
-use parity_ws::Error as WSError;
 
 use crate::messages::{self, Reason};
 
@@ -38,7 +38,7 @@ impl Error {
     }
 
     fn get_description(&self) -> String {
-        format!("WAMP Error: {}", self.kind.description())
+        format!("WAMP Error: {}", self.kind)
     }
 
     #[inline]
@@ -53,22 +53,22 @@ impl fmt::Display for Error {
     }
 }
 
-impl ErrorKind {
-    pub fn description(&self) -> String {
-        match *self {
-            ErrorKind::WSError(ref e) => e.to_string(),
-            ErrorKind::URLError(ref e) => e.to_string(),
-            ErrorKind::HandshakeError(ref r) => r.to_string(),
-            ErrorKind::ThreadError(ref e) => e.to_string(),
-            ErrorKind::JSONError(ref e) => e.to_string(),
-            ErrorKind::MsgPackError(ref e) => e.to_string(),
-            ErrorKind::ErrorReason(_, _, ref s) => s.to_string(),
-            ErrorKind::Closing(ref s) => s.clone(),
-            ErrorKind::UnexpectedMessage(s) | ErrorKind::InvalidState(s) => s.to_string(),
-            ErrorKind::ConnectionLost => "Connection Lost".to_string(),
-            ErrorKind::MalformedData => "Malformed Data".to_string(),
-            ErrorKind::Timeout => "Connection timed out".to_string(),
-            ErrorKind::InvalidMessageType(ref t) => format!("Invalid Message Type: {:?}", t),
+impl fmt::Display for ErrorKind {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ErrorKind::WSError(e) => write!(f, "{}", e),
+            ErrorKind::URLError(e) => write!(f, "{}", e),
+            ErrorKind::HandshakeError(r) => write!(f, "{}", r),
+            ErrorKind::ThreadError(e) => write!(f, "{}", e),
+            ErrorKind::JSONError(e) => write!(f, "{}", e),
+            ErrorKind::MsgPackError(e) => write!(f, "{}", e),
+            ErrorKind::ErrorReason(_, _, s) => write!(f, "{}", s),
+            ErrorKind::Closing(s) => write!(f, "{}", s),
+            ErrorKind::UnexpectedMessage(s) | ErrorKind::InvalidState(s) => write!(f, "{}", s),
+            ErrorKind::ConnectionLost => write!(f, "Connection Lost"),
+            ErrorKind::MalformedData => write!(f, "Malformed Data"),
+            ErrorKind::Timeout => write!(f, "Connection timed out"),
+            ErrorKind::InvalidMessageType(t) => write!(f, "Invalid Message Type: {:?}", t),
         }
     }
 }
