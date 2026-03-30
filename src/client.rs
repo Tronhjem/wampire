@@ -20,7 +20,7 @@
 //! >
 //! > - [WebSocket - Why, what, and - can I use it?][1]
 //! > - [Dissecting WebSocket’s Overhead][2]
-//!   
+//!
 //! ## WAMP[](#wamp "Permalink to this headline")
 //!
 //! WAMP is a routed protocol, with all components connecting to a WAMP Router, where the WAMP Router performs message
@@ -28,7 +28,7 @@
 //!
 //! - **Publish & Subscribe (PubSub)** and
 //! - routed **Remote Procedure Calls (rRPC)**
-//!   
+//!
 //! Publish & Subscribe (PubSub) is an established messaging pattern where a component, the Subscriber, informs the router
 //! that it wants to receive information on a topic (i.e., it subscribes to a topic). Another component, a Publisher,
 //! can then publish to this topic, and the router distributes events to all Subscribers.
@@ -49,18 +49,18 @@
 //!
 //! - calling into procedures in components which are not reachable from outside at the network level (e.g. on a NATted connection),
 //! but which can establish an outgoing network connection to the WAMP router.
-//!   
+//!
 //! - This decoupling of transport and application layer traffic allows a “reversal of command” where a
 //! cloud-based system can securely control remote devices
 //! - It also allows to treat frontend and backend components (microservices) the same, and it even allows
 //! to develop backend code in the browser ([Free Your Code - Backends in the Browser][3]).
 //! - Since no ports on edge devices need to be opened for WAMP to work (in both directions),
 //! the remote attack surface of these (potentially many) devices is completely closed ([Security in the IoT][4]).
-//!   
+//!
 //! - Finally, since the Caller is not aware where, or even who is processing the call (and it should not care!),
 //! it is easily possible to make application components highly-available (using hot standby components)
 //! or scale-out application components ([Scaling microservices with Crossbar.io][5]).
-//!   
+//!
 //! **Summary**
 //!
 //! Combining the Publish & Subscribe and routed Remote Procedure Calls in one Web native, real-time transport protocol (WebSocket)
@@ -87,6 +87,7 @@ use std::{
     thread,
 };
 
+use crate::Value;
 use futures::{channel::oneshot, Future};
 use intmap::IntMap;
 use log::{debug, error, info, trace, warn};
@@ -870,6 +871,7 @@ impl Client {
         &mut self,
         topic_pattern: URI,
         callback: Box<dyn FnMut(List, Dict)>,
+        _options: HashMap<String, Value>,
         policy: MatchingPolicy,
     ) -> Pin<Box<dyn Future<Output = Result<Subscription, CallError>>>> {
         let request_id = self.get_next_session_id();
@@ -877,17 +879,22 @@ impl Client {
         let (complete, receiver) = oneshot::channel();
 
         let callback = SubscriptionCallbackWrapper { callback };
-        let mut options = SubscribeOptions::new();
+        let mut sub_options = SubscribeOptions::new();
 
         if policy != MatchingPolicy::Strict {
-            options.pattern_match = policy
+            sub_options.pattern_match = policy
         }
+
+        sub_options.options.insert(
+            "return".to_string(),
+            Value::List(vec![Value::String("single".to_string())]),
+        );
 
         let mut info = self.connection_info.lock().unwrap();
         info.subscription_requests
             .insert(request_id, (complete, callback, topic_pattern.clone()));
 
-        info.send_message(Message::Subscribe(request_id, options, topic_pattern))
+        info.send_message(Message::Subscribe(request_id, sub_options, topic_pattern))
             .unwrap();
 
         Box::pin(async {
@@ -903,9 +910,10 @@ impl Client {
     pub fn subscribe(
         &mut self,
         topic: URI,
+        options: HashMap<String, Value>,
         callback: Box<dyn FnMut(List, Dict)>,
     ) -> Pin<Box<dyn Future<Output = Result<Subscription, CallError>>>> {
-        self.subscribe_with_pattern(topic, callback, MatchingPolicy::Strict)
+        self.subscribe_with_pattern(topic, callback, options, MatchingPolicy::Strict)
     }
 
     /// Send a register message

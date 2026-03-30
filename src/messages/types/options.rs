@@ -1,4 +1,6 @@
+use crate::Value;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
 use super::{is_not, ClientRoles, InvocationPolicy, MatchingPolicy, RouterRoles, URI};
 
@@ -30,6 +32,7 @@ pub struct SubscribeOptions {
         skip_serializing_if = "MatchingPolicy::is_strict"
     )]
     pub pattern_match: MatchingPolicy,
+    pub options: HashMap<String, Value>,
 }
 
 #[derive(Serialize, Deserialize, PartialEq, Debug, Default)]
@@ -121,6 +124,7 @@ impl SubscribeOptions {
     pub fn new() -> SubscribeOptions {
         SubscribeOptions {
             pattern_match: MatchingPolicy::Strict,
+            options: HashMap::new(),
         }
     }
 }

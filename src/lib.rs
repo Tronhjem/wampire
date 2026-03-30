@@ -4,14 +4,14 @@
 
 //! # Asynchronous implementation of Web Application Messaging Protocol (v2)
 //!
-//! WAMP is an open standard [WebSocket](https://tools.ietf.org/html/rfc6455) 
-//! [subprotocol](https://www.iana.org/assignments/websocket/websocket.xml) 
+//! WAMP is an open standard [WebSocket](https://tools.ietf.org/html/rfc6455)
+//! [subprotocol](https://www.iana.org/assignments/websocket/websocket.xml)
 //! that provides two application messaging patterns in one unified protocol:
 //!
 //! - routed **Remote Procedure Calls** and
 //! - **Publish & Subscribe**
 //!  
-//! The WAMP protocol is a community effort and the specification is made available for 
+//! The WAMP protocol is a community effort and the specification is made available for
 //! free under an open license for everyone to use or implement.
 //!
 //! - [Introduction](crate::client)
